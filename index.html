@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="lHi0mCkefUAUdou1ey62yi">
+<head data-page-node-id="Y3EcaDDFfBi6L8aaNTHB89">
+<meta charset="UTF-8" data-page-node-id="ckWQlD0ZmCCsGW6qsiWQwj" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" data-page-node-id="9kewQ3Bf50KsYRAurT28E4" />
+<meta name="theme-color" content="#F7F6F3" data-page-node-id="Wnb2Wt6tozbvXFRrhjwRRW" />
+<title>测测你的搞钱天赋</title>
+<style>
+  :root {
+    --accent: #E8A33D;
+    --accent-dark: #D4872A;
+    --gradient: linear-gradient(135deg, #F5B841, #E8823A);
+    --bg: #F7F6F3;
+    --card: #FFFFFF;
+    --text: #2B2B2B;
+    --muted: #8A8A8A;
+    --line: #EFEDE7;
+    --shadow: 0 10px 40px rgba(180, 140, 60, 0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen {
+    display: none;
+    min-height: 100vh;
+    padding: 32px 24px calc(32px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    animation: fadeIn .45s ease;
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Welcome ---------- */
+  #welcome { justify-content: center; align-items: center; text-align: center; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--accent-dark);
+    background: #FBF0DC;
+    padding: 8px 14px;
+    border-radius: 999px;
+    letter-spacing: .5px;
+    margin-bottom: 28px;
+  }
+
+  .hero-icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 28px;
+    background: var(--gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    margin: 0 auto 28px;
+    box-shadow: 0 14px 34px rgba(232, 131, 58, .32);
+  }
+
+  h1 {
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    margin-bottom: 16px;
+  }
+  h1 .grad {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 300px;
+    margin: 0 auto 40px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-bottom: 44px;
+  }
+  .meta-item { font-size: 13px; color: var(--muted); }
+  .meta-item b { display: block; font-size: 18px; color: var(--text); margin-bottom: 2px; }
+
+  .btn-primary {
+    width: 100%;
+    max-width: 300px;
+    height: 56px;
+    border: none;
+    border-radius: 16px;
+    background: var(--gradient);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 12px 28px rgba(232, 131, 58, .30);
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:active { transform: scale(.97); box-shadow: 0 6px 16px rgba(232, 131, 58, .30); }
+
+  .footnote { margin-top: 22px; font-size: 12px; color: #B5B2AA; }
+
+  /* ---------- Quiz ---------- */
+  #quiz { padding-top: 28px; }
+
+  .quiz-top { margin-bottom: 34px; }
+  .quiz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .quiz-head .count b { color: var(--accent-dark); font-size: 15px; }
+  .back-btn {
+    border: none; background: none; color: var(--muted);
+    font-size: 13px; padding: 6px 8px; cursor: pointer;
+  }
+  .back-btn:disabled { opacity: .3; }
+
+  .progress-track {
+    height: 6px; background: #EBE8E0; border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0;
+    background: var(--gradient);
+    border-radius: 999px;
+    transition: width .35s cubic-bezier(.4,0,.2,1);
+  }
+
+  .q-index {
+    font-size: 13px; color: var(--accent-dark); font-weight: 700;
+    letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .q-text {
+    font-size: 21px; line-height: 1.5; font-weight: 700;
+    margin-bottom: 30px; min-height: 62px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 14px; }
+
+  .option {
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; min-height: 62px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    text-align: left;
+    font-size: 15px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .12s;
+  }
+  .option:active { transform: scale(.985); }
+  .option .key {
+    flex: 0 0 30px; height: 30px;
+    border-radius: 50%;
+    background: #F5F3EE;
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    transition: background .2s, color .2s;
+  }
+  .option.selected {
+    border-color: var(--accent);
+    background: #FDF7EC;
+  }
+  .option.selected .key {
+    background: var(--accent); color: #fff;
+  }
+
+  .quiz-hint {
+    margin-top: auto; padding-top: 30px;
+    text-align: center; font-size: 12px; color: #B5B2AA;
+  }
+
+  /* ---------- Result ---------- */
+  #result { justify-content: center; align-items: center; text-align: center; }
+
+  .result-card {
+    width: 100%;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 36px 26px 30px;
+    box-shadow: var(--shadow);
+    animation: popIn .5s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .result-emoji { font-size: 56px; margin-bottom: 12px; }
+  .result-label { font-size: 13px; color: var(--accent-dark); letter-spacing: 2px; margin-bottom: 8px; }
+  .result-title {
+    font-size: 28px; font-weight: 800; margin-bottom: 6px;
+    background: var(--gradient);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .score-wrap { margin: 22px 0; }
+  .score-num {
+    font-size: 46px; font-weight: 800; color: var(--text); line-height: 1;
+  }
+  .score-num span { font-size: 16px; color: var(--muted); font-weight: 500; }
+  .score-bar {
+    height: 8px; background: #F0EDE6; border-radius: 999px;
+    margin-top: 14px; overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%; width: 0; border-radius: 999px;
+    background: var(--gradient);
+    transition: width 1s cubic-bezier(.2,.8,.2,1) .2s;
+  }
+
+  .result-desc {
+    font-size: 14px; line-height: 1.85; color: #55524C;
+    text-align: left; margin: 8px 0 20px;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .tag {
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    background: #FBF0DC; color: var(--accent-dark);
+  }
+
+  .advice-box {
+    text-align: left; background: #FBF9F4; border-radius: 14px;
+    padding: 16px; margin-bottom: 26px;
+  }
+  .advice-box .h { font-size: 13px; font-weight: 700; color: var(--accent-dark); margin-bottom: 8px; }
+  .advice-box p { font-size: 13px; line-height: 1.75; color: #66625A; }
+
+  .btn-ghost {
+    width: 100%; height: 52px; border-radius: 14px;
+    border: 1.5px solid var(--accent); background: transparent;
+    color: var(--accent-dark); font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background .2s, transform .12s;
+  }
+  .btn-ghost:active { transform: scale(.98); background: #FDF7EC; }
+</style>
+</head>
+<body data-page-node-id="zFGWO4MahsOgA8vekhWqL1">
+<div id="app" data-page-node-id="EqLw5sMUhEG14L7dcFJVnq">
+
+  <!-- 首页 -->
+  <section id="welcome" class="screen active" data-page-node-id="ezRBBDyenye2UkYOmICT4N">
+    <div class="badge" data-page-node-id="jznAKBCbAXJfXw3uaQj289">💰 趣味心理测试</div>
+    <div class="hero-icon" data-page-node-id="N8yF3P0XppvR1M8I7GVPQ7">💸</div>
+    <h1 data-page-node-id="dg6IG1ApQpBBEGFEZLWrca">测测你的<br data-page-node-id="i7HmVDyCG1BMXRyFTo7zMF"><span class="grad" data-page-node-id="uu5WF2w5G83kSkBCO2loBi">搞钱天赋</span></h1>
+    <p class="subtitle" data-page-node-id="buTdCIzCN0YbuGl6Uiv5kD">你是天生的生意人，还是稳稳的守财奴？<br data-page-node-id="ASPYbkX7GZpOePA2vzhlL2">30 道题，揭开你和金钱之间的秘密。</p>
+    <div class="meta" data-page-node-id="kaGDLHUnRKpqpPs2bD1Mbb">
+      <div class="meta-item" data-page-node-id="HbLfDZsFj7GFpZWMpp5yFJ"><b data-page-node-id="VFvIcoXO6LCyz99FAjqyCO">30</b>道题目</div>
+      <div class="meta-item" data-page-node-id="6llPBqQYd9nS3hss0JQbVY"><b data-page-node-id="3Vlb19gh1D0vDBXnl3qhnD">≈3</b>分钟完成</div>
+      <div class="meta-item" data-page-node-id="bwqfZBi8TZvaVkEr2Osu5O"><b data-page-node-id="sILRGi2m3p9KpiaWqcB0N8">5</b>种结果</div>
+    </div>
+    <button class="btn-primary" id="startBtn" data-page-node-id="AmILYE0QdBfTYeUvcgqcFs">开始测试 →</button>
+    <p class="footnote" data-page-node-id="HXbpow8cY7avogy9h66gjb">纯属娱乐，结果仅供娱乐参考 😄</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" class="screen" data-page-node-id="xa51OFAEPTiQjOmmN3i01z">
+    <div class="quiz-top" data-page-node-id="DB3hxsN0creqZ4PKlsKLPP">
+      <div class="quiz-head" data-page-node-id="SOQNivCvDoyo55rL3lRHiO">
+        <button class="back-btn" id="backBtn" data-page-node-id="6GBJfbLbzBW6BTobSVJKcy">← 上一题</button>
+        <div class="count" data-page-node-id="IiRDMSy3MWFdMP3ur2JZa3">第 <b id="curNum" data-page-node-id="Y4L8hdkbU9IpakByRFX2Bg">1</b> / 30 题</div>
+      </div>
+      <div class="progress-track" data-page-node-id="tOGQ0qxK79yJkiwX6RDZ3L"><div class="progress-fill" id="progressFill" data-page-node-id="6Ln58OD6vpGTOG8uJxWc93"></div></div>
+    </div>
+    <div class="q-index" id="qIndex" data-page-node-id="z26XdpZSSzLEOFQbVgMRu2">QUESTION 1</div>
+    <div class="q-text" id="qText" data-page-node-id="BZJO9TLSBRnFUulcO16JBJ"></div>
+    <div class="options" id="options" data-page-node-id="3lop1PpyQ2HTd9MjJ02By1"></div>
+    <div class="quiz-hint" data-page-node-id="m8oObHkHSMc1McwgBzJDzD">凭第一直觉选择，更符合你的真实性格</div>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="result" class="screen" data-page-node-id="grfIWwf3pIFcDCkI2EjFwN">
+    <div class="result-card" data-page-node-id="atJGTkI5VigWuUkmGIvobC">
+      <div class="result-emoji" id="rEmoji" data-page-node-id="EWCt7Crvt0SJDP2oRdVDOK"></div>
+      <div class="result-label" data-page-node-id="CIsQbCjFnq3tuihSm2kTBl">你的搞钱天赋是</div>
+      <div class="result-title" id="rTitle" data-page-node-id="tqnauFCA2joE62bVretQ4K"></div>
+      <div class="score-wrap" data-page-node-id="CqMIuglpkTWwdWlWHYQUlP">
+        <div class="score-num" data-page-node-id="Ht41DdUcj4SHucODuLH19l"><span id="rScore" data-page-node-id="htyiCQzjhPzxi3A13paB2N">0</span> <span data-page-node-id="8p59oJmIgzxkf9VAAMF8wy">/ 120 分</span></div>
+        <div class="score-bar" data-page-node-id="LQHXK1aD0mjXcfE0jB6CDx"><div class="score-bar-fill" id="rBar" data-page-node-id="T5EcyTVvv3bIHUABspaH0a"></div></div>
+      </div>
+      <p class="result-desc" id="rDesc" data-page-node-id="4ug1gasDxioxxtCSHnm0PM"></p>
+      <div class="tags" id="rTags" data-page-node-id="dP8vY47VkzgzdUH2akQGeL"></div>
+      <div class="advice-box" data-page-node-id="ZiQAkPPql0cJdFAuYomHU6">
+        <div class="h" data-page-node-id="a3goXvfCvNpPfpaC6kvECH">💡 搞钱小贴士</div>
+        <p id="rAdvice" data-page-node-id="lynShB9PmM8mbF5530vLxJ"></p>
+      </div>
+      <button class="btn-ghost" id="restartBtn" data-page-node-id="YuNvtzHbx3Nta6hjatzvgc">再测一次 🔄</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============ 题库：每题 4 个选项，分值 1~4 ============ */
+const questions = [
+  { q: "看到别人靠副业赚了钱，你的第一反应是？", a: [
+    ["与我无关，安心上班就好",1], ["羡慕一下，然后继续刷手机",2], ["去研究一下他是怎么做到的",3], ["立刻分析可行性，自己也试试",4]] },
+  { q: "你如何看待“风险”？", a: [
+    ["能躲就躲，稳定最重要",1], ["有一点风险就会很焦虑",2], ["适当风险可以接受",3], ["风险与收益成正比，敢于承担",4]] },
+  { q: "如果突然有 5000 元闲钱，你会？", a: [
+    ["存银行，图个安心",1], ["买点喜欢的东西犒劳自己",2], ["买些理财产品试试",3], ["投资一个看好的机会",4]] },
+  { q: "你的消费观念更接近？", a: [
+    ["能省则省，花钱有负罪感",1], ["该花就花，但很少规划",2], ["货比三家，追求性价比",3], ["该投资的投资，该享受的享受",4]] },
+  { q: "遇到一件从没做过的事，你会？", a: [
+    ["太难了，直接放弃",1], ["等别人做成功了我再跟进",2], ["先试试看，边做边学",3], ["快速试错，迭代到成功为止",4]] },
+  { q: "你对“钱”的态度更像？", a: [
+    ["钱够花就行，不想太多",1], ["钱是万恶之源",2], ["钱是生活的工具",3], ["钱是实现自由的资源",4]] },
+  { q: "周末的早晨，你通常会？", a: [
+    ["睡到自然醒",1], ["刷刷剧、看看手机",2], ["做点运动或看本书",3], ["早起规划本周的赚钱计划",4]] },
+  { q: "你最擅长的是？", a: [
+    ["安静地完成任务",1], ["听从安排，配合团队",2], ["发现问题并解决",3], ["发现机会并整合资源",4]] },
+  { q: "如果收入突然翻倍，你会？", a: [
+    ["大幅提高消费",1], ["稍微改善生活",2], ["一部分存起来",3], ["拿去创造更多收入",4]] },
+  { q: "遇到赚钱机会但最近很忙，你会？", a: [
+    ["没时间，算了",1], ["等有空再说",2], ["挤出时间了解一下",3], ["立刻行动起来",4]] },
+  { q: "你觉得自己的执行力如何？", a: [
+    ["经常拖延",1], ["需要别人督促",2], ["一般，能按时完成",3], ["想到就做，效率很高",4]] },
+  { q: "你对数字和账目的态度？", a: [
+    ["一看就头疼",1], ["大概看看，不太在意",2], ["会记录日常收支",3], ["定期分析，优化现金流",4]] },
+  { q: "朋友邀请你合伙做生意，你会？", a: [
+    ["坚决不参与",1], ["观望，看情况",2], ["先了解项目的细节",3], ["认真评估后积极参与",4]] },
+  { q: "你获取新信息的习惯是？", a: [
+    ["很少关注",1], ["偶尔刷到看看",2], ["关注几个感兴趣的领域",3], ["主动学习行业趋势和动态",4]] },
+  { q: "你觉得“运气”在赚钱中的作用？", a: [
+    ["全靠运气",1], ["运气占大部分",2], ["运气和实力各一半",3], ["运气是实力的副产品",4]] },
+  { q: "当计划被打乱时，你会？", a: [
+    ["手足无措",1], ["抱怨变化",2], ["重新安排",3], ["迅速调整并找到新机会",4]] },
+  { q: "你更愿意为以下哪项花钱？", a: [
+    ["纯娱乐享受",1], ["日常吃穿",2], ["提升生活品质的东西",3], ["提升赚钱能力的课程/工具",4]] },
+  { q: "你觉得自己的人脉和社交能力？", a: [
+    ["不太爱与人打交道",1], ["熟人面前还行",2], ["能正常沟通合作",3], ["善于建立和维护人脉",4]] },
+  { q: "面对陌生的领域，你的态度？", a: [
+    ["跟我没关系",1], ["有点害怕",2], ["好奇但不行动",3], ["充满兴趣，马上研究",4]] },
+  { q: "你怎么看待“稳定工作”？", a: [
+    ["唯一的选择",1], ["很不错，但不太满足",2], ["是基础，可以发展副业",3], ["是跳板，最终要自己掌控",4]] },
+  { q: "你做决定的方式通常是？", a: [
+    ["依赖别人",1], ["犹豫不决",2], ["权衡之后决定",3], ["果断决策，敢于负责",4]] },
+  { q: "看到一件常买商品涨价，你会？", a: [
+    ["抱怨太贵",1], ["减少购买",2], ["寻找替代品",3], ["分析原因，甚至囤货转卖",4]] },
+  { q: "你对失败的态度？", a: [
+    ["很怕失败，不敢尝试",1], ["失败后会沮丧很久",2], ["接受失败，吸取教训",3], ["失败是成功的必经之路",4]] },
+  { q: "日常生活中你更像？", a: [
+    ["消费者",1], ["存钱者",2], ["投资者",3], ["创作者 / 创业者",4]] },
+  { q: "如果只能选一项能力，你想要？", a: [
+    ["安稳的心态",1], ["出色的专业技能",2], ["敏锐的洞察力",3], ["把想法变成钱的能力",4]] },
+  { q: "你对时间的态度？", a: [
+    ["时间很多，随便用",1], ["经常浪费时间",2], ["会安排时间",3], ["时间就是金钱，高效利用",4]] },
+  { q: "遇到比你优秀的人，你会？", a: [
+    ["自卑回避",1], ["心里嫉妒",2], ["学习借鉴",3], ["主动请教，争取合作",4]] },
+  { q: "你对自己赚钱能力的信心？", a: [
+    ["完全没信心",1], ["信心不足",2], ["有一定信心",3], ["非常有信心",4]] },
+  { q: "面对复杂问题，你倾向于？", a: [
+    ["逃避",1], ["求助他人",2], ["拆解分析逐步解决",3], ["找到关键点，一击即中",4]] },
+  { q: "你理想的生活状态是？", a: [
+    ["无忧无虑，得过且过",1], ["衣食无忧就行",2], ["有稳定收入和爱好",3], ["财务自由，掌控人生",4]] }
+];
+
+/* ============ 结果分档（总分 30~120） ============ */
+const results = [
+  {
+    max: 48, emoji: "🌱", title: "佛系躺平型",
+    desc: "你对金钱看得比较淡，更看重生活的舒适与内心的平静。赚钱对你来说不是首要目标，你享受当下的小确幸。这没什么不好，但也许可以试着给生活添一点“搞钱”的小目标。",
+    tags: ["知足常乐", "心态平和", "潜力待激活"],
+    advice: "从记账开始，弄清钱花在哪里；尝试用一件闲置物品赚到第一笔“额外收入”，唤醒你的搞钱意识。"
+  },
+  {
+    max: 66, emoji: "🐿️", title: "稳健守财型",
+    desc: "你是可靠的储蓄型选手，风险意识强，习惯把钱稳稳攒起来。你不会盲目冲动，但也可能因为太保守而错过一些好机会。安全感是你的底色。",
+    tags: ["勤俭节约", "风险谨慎", "值得信赖"],
+    advice: "在保留安全垫的前提下，拿出小部分闲钱尝试低风险理财，让“睡着的钱”开始为你工作。"
+  },
+  {
+    max: 84, emoji: "🧮", title: "精明理财型",
+    desc: "你有不错的财商，懂得规划、比较和权衡，知道让钱花得有价值。你对机会有一定嗅觉，也能理性分析。只要再大胆一点，你的财务水平还能再上一个台阶。",
+    tags: ["理性消费", "善于规划", "性价比达人"],
+    advice: "建立长期投资组合，并主动拓展信息渠道；别怕小规模试错，把看准的机会真正落地。"
+  },
+  {
+    max: 102, emoji: "🚀", title: "天生生意人",
+    desc: "你天生对机会敏感，执行力强，敢于行动也善于总结。你享受把想法变成收益的过程，人脉和洞察是你的武器。继续保持，你的搞钱天赋正在快速兑现。",
+    tags: ["嗅觉敏锐", "执行力强", "资源整合"],
+    advice: "把一个跑通的小模式系统化、规模化；注意控制杠杆和风险，别让扩张速度超过承受能力。"
+  },
+  {
+    max: 120, emoji: "👑", title: "搞钱王者",
+    desc: "恭喜，你是传说中的搞钱天赋满级选手！机会意识、执行力、胆识、财商你样样在线，仿佛天生就懂得如何让资源增值。你缺的不是能力，而是选择一个值得长期投入的方向。",
+    tags: ["天赋异禀", "果断决绝", "财务自由潜质"],
+    advice: "把精力聚焦在少数高价值赛道上，建立被动收入与团队；同时守住初心，让财富为理想生活服务。"
+  }
+];
+
+/* ============ 逻辑 ============ */
+const $ = id => document.getElementById(id);
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const item = questions[current];
+  $("curNum").textContent = current + 1;
+  $("qIndex").textContent = "QUESTION " + (current + 1);
+  $("qText").textContent = item.q;
+  $("progressFill").style.width = ((current) / questions.length * 100) + "%";
+
+  const box = $("options");
+  box.innerHTML = "";
+  const keys = ["A", "B", "C", "D"];
+  item.a.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option" + (answers[current] === i ? " selected" : "");
+    btn.innerHTML = `<span class="key">${keys[i]}</span><span>${opt[0]}</span>`;
+    btn.addEventListener("click", () => selectOption(i));
+    box.appendChild(btn);
+  });
+
+  $("backBtn").disabled = current === 0;
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  const opts = $("options").querySelectorAll(".option");
+  opts.forEach((o, idx) => o.classList.toggle("selected", idx === i));
+  // 短暂延迟后进入下一题，给出点击反馈
+  setTimeout(() => {
+    if (current < questions.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 260);
+}
+
+function showResult() {
+  const score = answers.reduce((sum, ans, i) => sum + (ans === null ? 0 : questions[i].a[ans][1]), 0);
+  const r = results.find(res => score <= res.max) || results[results.length - 1];
+
+  $("rEmoji").textContent = r.emoji;
+  $("rTitle").textContent = r.title;
+  $("rScore").textContent = score;
+  $("rDesc").textContent = r.desc;
+  $("rAdvice").textContent = r.advice;
+  $("rTags").innerHTML = r.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+  showScreen("result");
+  $("rBar").style.width = "0%";
+  setTimeout(() => {
+    $("rBar").style.width = ((score - 30) / 90 * 100) + "%";
+  }, 100);
+}
+
+/* ============ 事件绑定 ============ */
+$("startBtn").addEventListener("click", () => {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  renderQuestion();
+  showScreen("quiz");
+});
+
+$("backBtn").addEventListener("click", () => {
+  if (current > 0) { current--; renderQuestion(); }
+});
+
+$("restartBtn").addEventListener("click", () => {
+  showScreen("welcome");
+});
+</script>
+</body>
+</html>
